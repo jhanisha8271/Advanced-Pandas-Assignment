@@ -1,0 +1,3731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [11]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pandas as pd
+
+from google.colab import files
+
+uploaded = files.upload()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+     <input type="file" id="files-f876be03-36d0-4fb8-a89e-48eba77de679" name="files[]" multiple disabled
+        style="border:none" />
+     <output id="result-f876be03-36d0-4fb8-a89e-48eba77de679">
+      Upload widget is only available when the cell has been executed in the
+      current browser session. Please rerun this cell to enable.
+      </output>
+      <script>// Copyright 2017 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+/**
+ * @fileoverview Helpers for google.colab Python module.
+ */
+(function(scope) {
+function span(text, styleAttributes = {}) {
+  const element = document.createElement('span');
+  element.textContent = text;
+  for (const key of Object.keys(styleAttributes)) {
+    element.style[key] = styleAttributes[key];
+  }
+  return element;
+}
+
+// Max number of bytes which will be uploaded at a time.
+const MAX_PAYLOAD_SIZE = 100 * 1024;
+
+function _uploadFiles(inputId, outputId) {
+  const steps = uploadFilesStep(inputId, outputId);
+  const outputElement = document.getElementById(outputId);
+  // Cache steps on the outputElement to make it available for the next call
+  // to uploadFilesContinue from Python.
+  outputElement.steps = steps;
+
+  return _uploadFilesContinue(outputId);
+}
+
+// This is roughly an async generator (not supported in the browser yet),
+// where there are multiple asynchronous steps and the Python side is going
+// to poll for completion of each step.
+// This uses a Promise to block the python side on completion of each step,
+// then passes the result of the previous step as the input to the next step.
+function _uploadFilesContinue(outputId) {
+  const outputElement = document.getElementById(outputId);
+  const steps = outputElement.steps;
+
+  const next = steps.next(outputElement.lastPromiseValue);
+  return Promise.resolve(next.value.promise).then((value) => {
+    // Cache the last promise value to make it available to the next
+    // step of the generator.
+    outputElement.lastPromiseValue = value;
+    return next.value.response;
+  });
+}
+
+/**
+ * Generator function which is called between each async step of the upload
+ * process.
+ * @param {string} inputId Element ID of the input file picker element.
+ * @param {string} outputId Element ID of the output display.
+ * @return {!Iterable<!Object>} Iterable of next steps.
+ */
+function* uploadFilesStep(inputId, outputId) {
+  const inputElement = document.getElementById(inputId);
+  inputElement.disabled = false;
+
+  const outputElement = document.getElementById(outputId);
+  outputElement.innerHTML = '';
+
+  const pickedPromise = new Promise((resolve) => {
+    inputElement.addEventListener('change', (e) => {
+      resolve(e.target.files);
+    });
+  });
+
+  const cancel = document.createElement('button');
+  inputElement.parentElement.appendChild(cancel);
+  cancel.textContent = 'Cancel upload';
+  const cancelPromise = new Promise((resolve) => {
+    cancel.onclick = () => {
+      resolve(null);
+    };
+  });
+
+  // Wait for the user to pick the files.
+  const files = yield {
+    promise: Promise.race([pickedPromise, cancelPromise]),
+    response: {
+      action: 'starting',
+    }
+  };
+
+  cancel.remove();
+
+  // Disable the input element since further picks are not allowed.
+  inputElement.disabled = true;
+
+  if (!files) {
+    return {
+      response: {
+        action: 'complete',
+      }
+    };
+  }
+
+  for (const file of files) {
+    const li = document.createElement('li');
+    li.append(span(file.name, {fontWeight: 'bold'}));
+    li.append(span(
+        `(${file.type || 'n/a'}) - ${file.size} bytes, ` +
+        `last modified: ${
+            file.lastModifiedDate ? file.lastModifiedDate.toLocaleDateString() :
+                                    'n/a'} - `));
+    const percent = span('0% done');
+    li.appendChild(percent);
+
+    outputElement.appendChild(li);
+
+    const fileDataPromise = new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        resolve(e.target.result);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+    // Wait for the data to be ready.
+    let fileData = yield {
+      promise: fileDataPromise,
+      response: {
+        action: 'continue',
+      }
+    };
+
+    // Use a chunked sending to avoid message size limits. See b/62115660.
+    let position = 0;
+    do {
+      const length = Math.min(fileData.byteLength - position, MAX_PAYLOAD_SIZE);
+      const chunk = new Uint8Array(fileData, position, length);
+      position += length;
+
+      const base64 = btoa(String.fromCharCode.apply(null, chunk));
+      yield {
+        response: {
+          action: 'append',
+          file: file.name,
+          data: base64,
+        },
+      };
+
+      let percentDone = fileData.byteLength === 0 ?
+          100 :
+          Math.round((position / fileData.byteLength) * 100);
+      percent.textContent = `${percentDone}% done`;
+
+    } while (position < fileData.byteLength);
+  }
+
+  // All done.
+  yield {
+    response: {
+      action: 'complete',
+    }
+  };
+}
+
+scope.google = scope.google || {};
+scope.google.colab = scope.google.colab || {};
+scope.google.colab._files = {
+  _uploadFiles,
+  _uploadFilesContinue,
+};
+})(self);
+</script> </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Saving Advanced_pandas_sales_dataset.csv to Advanced_pandas_sales_dataset (1).csv
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df = pd.read_csv("Advanced_pandas_sales_dataset.csv")
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [13]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df.head()
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt">Out[13]:</div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-93ef9f4c-4f6c-421f-95cb-e011eb2f1fd6" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Order_ID</th>
+      <th>Order_Date</th>
+      <th>Customer</th>
+      <th>City</th>
+      <th>Region</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Sales</th>
+      <th>Quantity</th>
+      <th>Discount</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1001</td>
+      <td>2024-10-01</td>
+      <td>Priya</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>1735</td>
+      <td>7</td>
+      <td>0.00</td>
+      <td>307.52</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1002</td>
+      <td>2024-05-03</td>
+      <td>Sneha</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>807</td>
+      <td>2</td>
+      <td>0.15</td>
+      <td>49.89</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1003</td>
+      <td>2024-01-26</td>
+      <td>Anita</td>
+      <td>Mumbai</td>
+      <td>West</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>2328</td>
+      <td>1</td>
+      <td>0.20</td>
+      <td>66.47</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1004</td>
+      <td>2024-06-06</td>
+      <td>Sara</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Keyboard</td>
+      <td>Accessories</td>
+      <td>3933</td>
+      <td>3</td>
+      <td>0.20</td>
+      <td>-71.66</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1005</td>
+      <td>2024-10-15</td>
+      <td>Rahul</td>
+      <td>Bangalore</td>
+      <td>South</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>3550</td>
+      <td>2</td>
+      <td>0.20</td>
+      <td>146.30</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-93ef9f4c-4f6c-421f-95cb-e011eb2f1fd6')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-93ef9f4c-4f6c-421f-95cb-e011eb2f1fd6 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-93ef9f4c-4f6c-421f-95cb-e011eb2f1fd6');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 1. Dataset Exploration<br>* Perform the following exploratory steps:<br>* Display the first 10 rows<br>* Display the dataset structure using info()<br>* Find the number of rows and columns<br>* Identify the data types of each column<br><br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 1. The objective of this task is to explore the given sales dataset and understand its overall structure before performing any data analysis. This includes displaying the first 10 records, examining the dataset information, identifying the total number of rows and columns, and checking the data type of each column to ensure that the dataset is ready for further analysis using Pandas.<br><br>Explanation<br>1. df.head(10) displays the first 10 rows of the dataset, allowing us to quickly inspect the data.<br>2. df.info() provides a summary of the dataset, including the total number of entries, column names, data types, and non-null values.<br>3. df.shape returns the dimensions of the dataset in the form (rows, columns).<br>4. df.dtypes displays the data type of each column, helping us identify whether the data is categorical (object) or numerical (int64, float64).</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Display the first 10 rows
+print("First 10 Rows of the Dataset:")
+display(df.head(10))
+
+# Display dataset information
+print("\nDataset Information:")
+df.info()
+
+# Display number of rows and columns
+print("\nNumber of Rows and Columns:")
+print(df.shape)
+
+# Display data types of each column
+print("\nData Types of Each Column:")
+print(df.dtypes)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">First 10 Rows of the Dataset:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-9ab40b22-6681-4169-b264-0d9ed306ff60" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Order_ID</th>
+      <th>Order_Date</th>
+      <th>Customer</th>
+      <th>City</th>
+      <th>Region</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Sales</th>
+      <th>Quantity</th>
+      <th>Discount</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1001</td>
+      <td>2024-10-01</td>
+      <td>Priya</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>1735</td>
+      <td>7</td>
+      <td>0.00</td>
+      <td>307.52</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1002</td>
+      <td>2024-05-03</td>
+      <td>Sneha</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>807</td>
+      <td>2</td>
+      <td>0.15</td>
+      <td>49.89</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1003</td>
+      <td>2024-01-26</td>
+      <td>Anita</td>
+      <td>Mumbai</td>
+      <td>West</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>2328</td>
+      <td>1</td>
+      <td>0.20</td>
+      <td>66.47</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1004</td>
+      <td>2024-06-06</td>
+      <td>Sara</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Keyboard</td>
+      <td>Accessories</td>
+      <td>3933</td>
+      <td>3</td>
+      <td>0.20</td>
+      <td>-71.66</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1005</td>
+      <td>2024-10-15</td>
+      <td>Rahul</td>
+      <td>Bangalore</td>
+      <td>South</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>3550</td>
+      <td>2</td>
+      <td>0.20</td>
+      <td>146.30</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>1006</td>
+      <td>2024-07-04</td>
+      <td>Pooja</td>
+      <td>Bangalore</td>
+      <td>West</td>
+      <td>Printer</td>
+      <td>Office</td>
+      <td>3073</td>
+      <td>8</td>
+      <td>0.20</td>
+      <td>191.58</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>1007</td>
+      <td>2024-06-24</td>
+      <td>Dev</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>1170</td>
+      <td>5</td>
+      <td>0.20</td>
+      <td>22.83</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>1008</td>
+      <td>2024-03-18</td>
+      <td>Kavya</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>4693</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>918.49</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1009</td>
+      <td>2024-10-31</td>
+      <td>Kavya</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5071</td>
+      <td>6</td>
+      <td>0.10</td>
+      <td>707.55</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>1010</td>
+      <td>2024-12-25</td>
+      <td>Pooja</td>
+      <td>Ahmedabad</td>
+      <td>North</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>2711</td>
+      <td>8</td>
+      <td>0.00</td>
+      <td>477.32</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-9ab40b22-6681-4169-b264-0d9ed306ff60')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-9ab40b22-6681-4169-b264-0d9ed306ff60 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-9ab40b22-6681-4169-b264-0d9ed306ff60');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Dataset Information:
+&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 230 entries, 0 to 229
+Data columns (total 11 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   Order_ID    230 non-null    int64  
+ 1   Order_Date  230 non-null    object 
+ 2   Customer    230 non-null    object 
+ 3   City        230 non-null    object 
+ 4   Region      230 non-null    object 
+ 5   Product     230 non-null    object 
+ 6   Category    230 non-null    object 
+ 7   Sales       230 non-null    int64  
+ 8   Quantity    230 non-null    int64  
+ 9   Discount    230 non-null    float64
+ 10  Profit      230 non-null    float64
+dtypes: float64(2), int64(3), object(6)
+memory usage: 19.9+ KB
+
+Number of Rows and Columns:
+(230, 11)
+
+Data Types of Each Column:
+Order_ID        int64
+Order_Date     object
+Customer       object
+City           object
+Region         object
+Product        object
+Category       object
+Sales           int64
+Quantity        int64
+Discount      float64
+Profit        float64
+dtype: object
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 2. Sales Filtering Analysis<br>* Filter the dataset to display:<br>1. Orders where Sales > 3500<br>2. Orders where Region = "East" and Sales > 2500<br>3. Explain what insights you observe.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 2. The objective of this task is to filter the sales dataset using specific conditions to identify high-value sales transactions and analyse sales performance in a particular region. Filtering helps extract only the required records, making it easier to perform focused analysis and gain meaningful insights from the data.<br><br>Explanation<br>1. df["Sales"] > 3500 creates a condition to select all orders where the sales amount is greater than 3500.<br>2. df[df["Sales"] > 3500] filters the dataset and returns only those records that satisfy the condition.<br>3. len(sales_above_3500) counts the total number of filtered orders.<br>4. df["Region"] == "East" selects records where the region is East.<br>5. & is the logical AND operator, which combines multiple conditions.<br>6. df[(df["Region"] == "East") & (df["Sales"] > 2500)] returns records where both conditions are true.<br>7. len(east_sales) counts the number of orders that satisfy both conditions.<br><br>Insights<br>1. There are 104 orders with sales greater than 3500, indicating a considerable number of high-value transactions.<br>2. The East region has 48 orders where sales are greater than 2500, showing strong sales performance in this region.<br>3. Applying multiple filtering conditions helps analyse specific segments of the dataset and supports more focused business decision-making.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [8]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Filter orders where Sales &gt; 3500
+sales_above_3500 = df[df["Sales"] &gt; 3500]
+
+print("Orders where Sales &gt; 3500:")
+display(sales_above_3500)
+
+print("Number of Orders:", len(sales_above_3500))
+
+
+# Filter orders where Region = "East" and Sales &gt; 2500
+east_sales = df[(df["Region"] == "East") &amp; (df["Sales"] &gt; 2500)]
+
+print("\nOrders where Region = 'East' and Sales &gt; 2500:")
+display(east_sales)
+
+print("Number of Orders:", len(east_sales))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Orders where Sales &gt; 3500:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-836e4493-e9ac-4998-81ea-087800a5bd30" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Order_ID</th>
+      <th>Order_Date</th>
+      <th>Customer</th>
+      <th>City</th>
+      <th>Region</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Sales</th>
+      <th>Quantity</th>
+      <th>Discount</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>3</th>
+      <td>1004</td>
+      <td>2024-06-06</td>
+      <td>Sara</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Keyboard</td>
+      <td>Accessories</td>
+      <td>3933</td>
+      <td>3</td>
+      <td>0.20</td>
+      <td>-71.66</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1005</td>
+      <td>2024-10-15</td>
+      <td>Rahul</td>
+      <td>Bangalore</td>
+      <td>South</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>3550</td>
+      <td>2</td>
+      <td>0.20</td>
+      <td>146.30</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>1008</td>
+      <td>2024-03-18</td>
+      <td>Kavya</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>4693</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>918.49</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1009</td>
+      <td>2024-10-31</td>
+      <td>Kavya</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5071</td>
+      <td>6</td>
+      <td>0.10</td>
+      <td>707.55</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>1011</td>
+      <td>2024-06-30</td>
+      <td>Neha</td>
+      <td>Delhi</td>
+      <td>South</td>
+      <td>Printer</td>
+      <td>Office</td>
+      <td>5977</td>
+      <td>6</td>
+      <td>0.00</td>
+      <td>1578.32</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>219</th>
+      <td>1220</td>
+      <td>2024-03-22</td>
+      <td>Meera</td>
+      <td>Bangalore</td>
+      <td>West</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5986</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>986.70</td>
+    </tr>
+    <tr>
+      <th>222</th>
+      <td>1223</td>
+      <td>2024-03-04</td>
+      <td>Meera</td>
+      <td>Ahmedabad</td>
+      <td>South</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>4356</td>
+      <td>6</td>
+      <td>0.10</td>
+      <td>416.87</td>
+    </tr>
+    <tr>
+      <th>223</th>
+      <td>1224</td>
+      <td>2024-01-07</td>
+      <td>Dev</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4115</td>
+      <td>4</td>
+      <td>0.05</td>
+      <td>870.03</td>
+    </tr>
+    <tr>
+      <th>225</th>
+      <td>1226</td>
+      <td>2024-06-14</td>
+      <td>Anita</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5647</td>
+      <td>2</td>
+      <td>0.15</td>
+      <td>662.00</td>
+    </tr>
+    <tr>
+      <th>229</th>
+      <td>1230</td>
+      <td>2024-04-13</td>
+      <td>Meera</td>
+      <td>Kolkata</td>
+      <td>North</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>5087</td>
+      <td>8</td>
+      <td>0.10</td>
+      <td>416.72</td>
+    </tr>
+  </tbody>
+</table>
+<p>104 rows × 11 columns</p>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-836e4493-e9ac-4998-81ea-087800a5bd30')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-836e4493-e9ac-4998-81ea-087800a5bd30 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-836e4493-e9ac-4998-81ea-087800a5bd30');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_38f93e52-fe0d-4c0b-8025-43129049c36a">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('sales_above_3500')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_38f93e52-fe0d-4c0b-8025-43129049c36a button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('sales_above_3500');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Number of Orders: 104
+
+Orders where Region = 'East' and Sales &gt; 2500:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-8cbde8a6-7c69-4010-9636-3be94072bbcd" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Order_ID</th>
+      <th>Order_Date</th>
+      <th>Customer</th>
+      <th>City</th>
+      <th>Region</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Sales</th>
+      <th>Quantity</th>
+      <th>Discount</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>3</th>
+      <td>1004</td>
+      <td>2024-06-06</td>
+      <td>Sara</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Keyboard</td>
+      <td>Accessories</td>
+      <td>3933</td>
+      <td>3</td>
+      <td>0.20</td>
+      <td>-71.66</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>1008</td>
+      <td>2024-03-18</td>
+      <td>Kavya</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>4693</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>918.49</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1009</td>
+      <td>2024-10-31</td>
+      <td>Kavya</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5071</td>
+      <td>6</td>
+      <td>0.10</td>
+      <td>707.55</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>1014</td>
+      <td>2024-03-18</td>
+      <td>Anita</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>3616</td>
+      <td>4</td>
+      <td>0.05</td>
+      <td>463.93</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>1022</td>
+      <td>2024-01-14</td>
+      <td>Nitin</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>4827</td>
+      <td>6</td>
+      <td>0.05</td>
+      <td>912.34</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>1028</td>
+      <td>2024-07-21</td>
+      <td>Dev</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4054</td>
+      <td>6</td>
+      <td>0.00</td>
+      <td>1013.83</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>1034</td>
+      <td>2024-12-15</td>
+      <td>Nitin</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4378</td>
+      <td>2</td>
+      <td>0.20</td>
+      <td>-104.30</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>1035</td>
+      <td>2024-02-20</td>
+      <td>Nitin</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>2535</td>
+      <td>4</td>
+      <td>0.10</td>
+      <td>188.15</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>1042</td>
+      <td>2024-07-15</td>
+      <td>Rohan</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>3268</td>
+      <td>8</td>
+      <td>0.15</td>
+      <td>295.15</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>1044</td>
+      <td>2024-09-20</td>
+      <td>Kavya</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Printer</td>
+      <td>Office</td>
+      <td>2618</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>454.64</td>
+    </tr>
+    <tr>
+      <th>52</th>
+      <td>1053</td>
+      <td>2024-05-24</td>
+      <td>Anita</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5949</td>
+      <td>7</td>
+      <td>0.20</td>
+      <td>220.44</td>
+    </tr>
+    <tr>
+      <th>55</th>
+      <td>1056</td>
+      <td>2024-01-03</td>
+      <td>Sneha</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Headphones</td>
+      <td>Accessories</td>
+      <td>2784</td>
+      <td>4</td>
+      <td>0.05</td>
+      <td>474.60</td>
+    </tr>
+    <tr>
+      <th>58</th>
+      <td>1059</td>
+      <td>2024-12-30</td>
+      <td>Anita</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4790</td>
+      <td>1</td>
+      <td>0.20</td>
+      <td>238.53</td>
+    </tr>
+    <tr>
+      <th>60</th>
+      <td>1061</td>
+      <td>2024-02-05</td>
+      <td>Nitin</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>4508</td>
+      <td>5</td>
+      <td>0.00</td>
+      <td>972.35</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>1071</td>
+      <td>2024-05-28</td>
+      <td>Vikas</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>3762</td>
+      <td>2</td>
+      <td>0.05</td>
+      <td>719.68</td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>1072</td>
+      <td>2024-05-20</td>
+      <td>Rahul</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Printer</td>
+      <td>Office</td>
+      <td>3696</td>
+      <td>2</td>
+      <td>0.10</td>
+      <td>600.75</td>
+    </tr>
+    <tr>
+      <th>73</th>
+      <td>1074</td>
+      <td>2024-10-10</td>
+      <td>Sara</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>4004</td>
+      <td>1</td>
+      <td>0.15</td>
+      <td>445.81</td>
+    </tr>
+    <tr>
+      <th>74</th>
+      <td>1075</td>
+      <td>2024-11-25</td>
+      <td>Pooja</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>3865</td>
+      <td>8</td>
+      <td>0.20</td>
+      <td>174.96</td>
+    </tr>
+    <tr>
+      <th>76</th>
+      <td>1077</td>
+      <td>2024-03-02</td>
+      <td>Neha</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>2964</td>
+      <td>8</td>
+      <td>0.20</td>
+      <td>109.33</td>
+    </tr>
+    <tr>
+      <th>81</th>
+      <td>1082</td>
+      <td>2024-08-16</td>
+      <td>Isha</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>2720</td>
+      <td>4</td>
+      <td>0.15</td>
+      <td>163.13</td>
+    </tr>
+    <tr>
+      <th>87</th>
+      <td>1088</td>
+      <td>2024-07-29</td>
+      <td>Pooja</td>
+      <td>Mumbai</td>
+      <td>East</td>
+      <td>Headphones</td>
+      <td>Accessories</td>
+      <td>4811</td>
+      <td>4</td>
+      <td>0.20</td>
+      <td>-25.47</td>
+    </tr>
+    <tr>
+      <th>92</th>
+      <td>1093</td>
+      <td>2024-01-13</td>
+      <td>Karan</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5372</td>
+      <td>3</td>
+      <td>0.15</td>
+      <td>136.64</td>
+    </tr>
+    <tr>
+      <th>96</th>
+      <td>1097</td>
+      <td>2024-06-07</td>
+      <td>Isha</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5096</td>
+      <td>4</td>
+      <td>0.15</td>
+      <td>283.66</td>
+    </tr>
+    <tr>
+      <th>98</th>
+      <td>1099</td>
+      <td>2024-07-26</td>
+      <td>Rahul</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5674</td>
+      <td>7</td>
+      <td>0.05</td>
+      <td>1141.51</td>
+    </tr>
+    <tr>
+      <th>108</th>
+      <td>1109</td>
+      <td>2024-10-23</td>
+      <td>Raj</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>2509</td>
+      <td>4</td>
+      <td>0.05</td>
+      <td>371.67</td>
+    </tr>
+    <tr>
+      <th>109</th>
+      <td>1110</td>
+      <td>2024-11-28</td>
+      <td>Priya</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Printer</td>
+      <td>Office</td>
+      <td>2561</td>
+      <td>4</td>
+      <td>0.20</td>
+      <td>57.96</td>
+    </tr>
+    <tr>
+      <th>112</th>
+      <td>1113</td>
+      <td>2024-11-01</td>
+      <td>Meera</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4179</td>
+      <td>5</td>
+      <td>0.00</td>
+      <td>754.64</td>
+    </tr>
+    <tr>
+      <th>113</th>
+      <td>1114</td>
+      <td>2024-05-10</td>
+      <td>Rahul</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>3285</td>
+      <td>3</td>
+      <td>0.00</td>
+      <td>625.46</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>1117</td>
+      <td>2024-12-07</td>
+      <td>Pooja</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>3758</td>
+      <td>5</td>
+      <td>0.15</td>
+      <td>446.54</td>
+    </tr>
+    <tr>
+      <th>128</th>
+      <td>1129</td>
+      <td>2024-06-09</td>
+      <td>Nitin</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5713</td>
+      <td>3</td>
+      <td>0.00</td>
+      <td>1498.02</td>
+    </tr>
+    <tr>
+      <th>139</th>
+      <td>1140</td>
+      <td>2024-05-04</td>
+      <td>Karan</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>3500</td>
+      <td>8</td>
+      <td>0.05</td>
+      <td>467.16</td>
+    </tr>
+    <tr>
+      <th>141</th>
+      <td>1142</td>
+      <td>2024-01-01</td>
+      <td>Rahul</td>
+      <td>Mumbai</td>
+      <td>East</td>
+      <td>Headphones</td>
+      <td>Accessories</td>
+      <td>5430</td>
+      <td>8</td>
+      <td>0.05</td>
+      <td>741.25</td>
+    </tr>
+    <tr>
+      <th>146</th>
+      <td>1147</td>
+      <td>2024-05-31</td>
+      <td>Raj</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Keyboard</td>
+      <td>Accessories</td>
+      <td>5709</td>
+      <td>7</td>
+      <td>0.20</td>
+      <td>383.58</td>
+    </tr>
+    <tr>
+      <th>152</th>
+      <td>1153</td>
+      <td>2024-02-27</td>
+      <td>Rahul</td>
+      <td>Mumbai</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>3644</td>
+      <td>2</td>
+      <td>0.05</td>
+      <td>512.25</td>
+    </tr>
+    <tr>
+      <th>156</th>
+      <td>1157</td>
+      <td>2024-05-27</td>
+      <td>Neha</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>4906</td>
+      <td>4</td>
+      <td>0.00</td>
+      <td>1115.89</td>
+    </tr>
+    <tr>
+      <th>171</th>
+      <td>1172</td>
+      <td>2024-09-22</td>
+      <td>Neha</td>
+      <td>Hyderabad</td>
+      <td>East</td>
+      <td>Headphones</td>
+      <td>Accessories</td>
+      <td>4228</td>
+      <td>1</td>
+      <td>0.20</td>
+      <td>236.15</td>
+    </tr>
+    <tr>
+      <th>179</th>
+      <td>1180</td>
+      <td>2024-12-13</td>
+      <td>Neha</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>2690</td>
+      <td>7</td>
+      <td>0.10</td>
+      <td>452.70</td>
+    </tr>
+    <tr>
+      <th>182</th>
+      <td>1183</td>
+      <td>2024-12-01</td>
+      <td>Pooja</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5884</td>
+      <td>1</td>
+      <td>0.05</td>
+      <td>1266.10</td>
+    </tr>
+    <tr>
+      <th>185</th>
+      <td>1186</td>
+      <td>2024-03-12</td>
+      <td>Kavya</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>5047</td>
+      <td>2</td>
+      <td>0.10</td>
+      <td>564.78</td>
+    </tr>
+    <tr>
+      <th>187</th>
+      <td>1188</td>
+      <td>2024-07-10</td>
+      <td>Isha</td>
+      <td>Kolkata</td>
+      <td>East</td>
+      <td>Mouse</td>
+      <td>Accessories</td>
+      <td>4333</td>
+      <td>8</td>
+      <td>0.10</td>
+      <td>667.53</td>
+    </tr>
+    <tr>
+      <th>193</th>
+      <td>1194</td>
+      <td>2024-07-23</td>
+      <td>Pooja</td>
+      <td>Delhi</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>3767</td>
+      <td>7</td>
+      <td>0.20</td>
+      <td>103.23</td>
+    </tr>
+    <tr>
+      <th>197</th>
+      <td>1198</td>
+      <td>2024-10-16</td>
+      <td>Rahul</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>3955</td>
+      <td>1</td>
+      <td>0.10</td>
+      <td>284.92</td>
+    </tr>
+    <tr>
+      <th>202</th>
+      <td>1203</td>
+      <td>2024-05-10</td>
+      <td>Rahul</td>
+      <td>Mumbai</td>
+      <td>East</td>
+      <td>Phone</td>
+      <td>Electronics</td>
+      <td>2901</td>
+      <td>8</td>
+      <td>0.15</td>
+      <td>252.25</td>
+    </tr>
+    <tr>
+      <th>207</th>
+      <td>1208</td>
+      <td>2024-04-29</td>
+      <td>Dev</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>3585</td>
+      <td>7</td>
+      <td>0.15</td>
+      <td>287.44</td>
+    </tr>
+    <tr>
+      <th>216</th>
+      <td>1217</td>
+      <td>2024-08-16</td>
+      <td>Karan</td>
+      <td>Chennai</td>
+      <td>East</td>
+      <td>Monitor</td>
+      <td>Electronics</td>
+      <td>2643</td>
+      <td>5</td>
+      <td>0.15</td>
+      <td>78.53</td>
+    </tr>
+    <tr>
+      <th>223</th>
+      <td>1224</td>
+      <td>2024-01-07</td>
+      <td>Dev</td>
+      <td>Bangalore</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>4115</td>
+      <td>4</td>
+      <td>0.05</td>
+      <td>870.03</td>
+    </tr>
+    <tr>
+      <th>225</th>
+      <td>1226</td>
+      <td>2024-06-14</td>
+      <td>Anita</td>
+      <td>Ahmedabad</td>
+      <td>East</td>
+      <td>Laptop</td>
+      <td>Electronics</td>
+      <td>5647</td>
+      <td>2</td>
+      <td>0.15</td>
+      <td>662.00</td>
+    </tr>
+    <tr>
+      <th>228</th>
+      <td>1229</td>
+      <td>2024-09-04</td>
+      <td>Priya</td>
+      <td>Pune</td>
+      <td>East</td>
+      <td>Tablet</td>
+      <td>Electronics</td>
+      <td>2635</td>
+      <td>8</td>
+      <td>0.00</td>
+      <td>531.76</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-8cbde8a6-7c69-4010-9636-3be94072bbcd')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-8cbde8a6-7c69-4010-9636-3be94072bbcd button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-8cbde8a6-7c69-4010-9636-3be94072bbcd');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_e3b61a0b-9a94-4840-b6c6-cbc297eec2cd">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('east_sales')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_e3b61a0b-9a94-4840-b6c6-cbc297eec2cd button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('east_sales');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Number of Orders: 48
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 3. Customer Purchase Analysis<br><br>* Identify the top 5 customers based on total sales.<br><br>* Hint: Use GroupBy with aggregation.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 3. The objective of this task is to identify the top five customers based on their total sales using the GroupBy and aggregation functions in Pandas. This analysis helps determine which customers contribute the highest sales revenue and provides a better understanding of customer purchasing patterns.<br><br><br>Explanation<br>1. groupby("Customer") groups all records according to the customer names.<br>2. ["Sales"].sum() calculates the total sales generated by each customer.<br>3. sort_values(ascending=False) sorts the customers in descending order, from the highest sales to the lowest.<br>4. head(5) displays only the top five customers with the highest total sales.<br><br>* The results show that Nitin generated the highest total sales, followed by Aman, Sneha, Priya, and Ravi.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Group the dataset by Customer and calculate total sales
+top_customers = (
+    df.groupby("Customer")["Sales"]
+      .sum()
+      .sort_values(ascending=False)
+      .head(5)
+)
+
+print("Top 5 Customers Based on Total Sales:")
+display(top_customers)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Top 5 Customers Based on Total Sales:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Sales</th>
+    </tr>
+    <tr>
+      <th>Customer</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Nitin</th>
+      <td>59820</td>
+    </tr>
+    <tr>
+      <th>Raj</th>
+      <td>58416</td>
+    </tr>
+    <tr>
+      <th>Rahul</th>
+      <td>52291</td>
+    </tr>
+    <tr>
+      <th>Dev</th>
+      <td>48500</td>
+    </tr>
+    <tr>
+      <th>Isha</th>
+      <td>46818</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 4. Regional Sales Performance<br>* Calculate the total sales generated by each region.<br>* Then identify:<br><br>1. Which region generated the highest revenue?</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 4.The objective of this task is to calculate the total sales generated by each region using the GroupBy and aggregation functions in Pandas. This analysis helps compare the sales performance of different regions and identify the region that generated the highest revenue.<br><br>Explanation:<br>1. groupby("Region") groups the dataset according to the Region column.<br>2. ["Sales"].sum() calculates the total sales for each region.<br>3. idxmax() returns the name of the region with the highest total sales.<br>4. max() returns the highest sales value among all regions.<br><br>* The output shows the total sales generated by each region and identifies the region with the highest revenue.<br><br>Result:<br>* The East region generated the highest revenue with total sales of ₹232,675. This indicates that the East region recorded the best sales performance among all regions in the dataset.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Calculate total sales generated by each region
+region_sales = df.groupby("Region")["Sales"].sum()
+
+print("Total Sales Generated by Each Region:")
+display(region_sales)
+
+# Identify the region with the highest revenue
+highest_region = region_sales.idxmax()
+highest_sales = region_sales.max()
+
+print("\nRegion with the Highest Revenue:", highest_region)
+print("Total Sales:", highest_sales)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Total Sales Generated by Each Region:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Sales</th>
+    </tr>
+    <tr>
+      <th>Region</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>East</th>
+      <td>232675</td>
+    </tr>
+    <tr>
+      <th>North</th>
+      <td>158210</td>
+    </tr>
+    <tr>
+      <th>South</th>
+      <td>183108</td>
+    </tr>
+    <tr>
+      <th>West</th>
+      <td>170227</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Region with the Highest Revenue: East
+Total Sales: 232675
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 5. Product Performance Analysis<br><br>1. Calculate the total quantity sold for each product.<br><br>2. Which product appears to be the most popular?</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 5. The objective of this task is to analyse the performance of different products by calculating the total quantity sold for each product. This analysis helps identify the most popular product based on customer demand and provides a better understanding of product-wise sales performance.<br><br><br>Explanation:<br>1. groupby("Product") groups the dataset based on the Product column.<br>2. ["Quantity"].sum() calculates the total quantity sold for each product.<br>3. display(product_quantity) displays the total quantity sold for every product.<br>4. idxmax() returns the product with the highest quantity sold.<br>5. max() returns the highest quantity sold among all products.<br><br>* The analysis shows the total quantity sold for each product and identifies the product with the highest sales volume.<br><br>Result:<br>* The Monitor is the most popular product, with a total quantity sold of 156 units, making it the highest-selling product in terms of quantity.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Calculate the total quantity sold for each product
+product_quantity = df.groupby("Product")["Quantity"].sum()
+
+print("Total Quantity Sold for Each Product:")
+display(product_quantity)
+
+# Identify the most popular product
+most_popular_product = product_quantity.idxmax()
+highest_quantity = product_quantity.max()
+
+print("\nMost Popular Product:", most_popular_product)
+print("Total Quantity Sold:", highest_quantity)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Total Quantity Sold for Each Product:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Quantity</th>
+    </tr>
+    <tr>
+      <th>Product</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Headphones</th>
+      <td>115</td>
+    </tr>
+    <tr>
+      <th>Keyboard</th>
+      <td>110</td>
+    </tr>
+    <tr>
+      <th>Laptop</th>
+      <td>140</td>
+    </tr>
+    <tr>
+      <th>Monitor</th>
+      <td>156</td>
+    </tr>
+    <tr>
+      <th>Mouse</th>
+      <td>122</td>
+    </tr>
+    <tr>
+      <th>Phone</th>
+      <td>151</td>
+    </tr>
+    <tr>
+      <th>Printer</th>
+      <td>108</td>
+    </tr>
+    <tr>
+      <th>Tablet</th>
+      <td>150</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Most Popular Product: Monitor
+Total Quantity Sold: 156
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 6 .Multi-Level Grouping<br><br>1. Group the dataset by: Region and Category<br>2. Calculate the total sales for each combination.<br>3. What insights can you derive from this analysis?</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 6. The objective of this task is to perform multi-level grouping by grouping the dataset based on both Region and Category. This helps calculate the total sales for each Region–Category combination and enables a detailed comparison of sales performance across different regions and product categories.<br><br>Explanation:<br>1. groupby(["Region", "Category"]) groups the dataset using two columns (Region and Category), creating a hierarchical (multi-level) index.<br>2. ["Sales"].sum() calculates the total sales for each Region–Category combination.<br>3. display() shows the grouped results in a structured format for easy comparison.<br><br>Insights:<br>1. The East–Electronics category generated the highest sales (₹160,907) among all Region–Category combinations.<br>2. The South–Accessories category recorded strong sales (₹80,914).<br>3. Across all four regions, the Electronics category contributes significantly to total sales.<br>4. The Office category has the lowest sales in every region compared to the other categories.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [11]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Group the dataset by Region and Category
+region_category_sales = df.groupby(["Region", "Category"])["Sales"].sum()
+
+print("Total Sales for Each Region and Category:")
+display(region_category_sales)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Total Sales for Each Region and Category:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Sales</th>
+    </tr>
+    <tr>
+      <th>Region</th>
+      <th>Category</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="3" valign="top">East</th>
+      <th>Accessories</th>
+      <td>57646</td>
+    </tr>
+    <tr>
+      <th>Electronics</th>
+      <td>160907</td>
+    </tr>
+    <tr>
+      <th>Office</th>
+      <td>14122</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">North</th>
+      <th>Accessories</th>
+      <td>62052</td>
+    </tr>
+    <tr>
+      <th>Electronics</th>
+      <td>70023</td>
+    </tr>
+    <tr>
+      <th>Office</th>
+      <td>26135</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">South</th>
+      <th>Accessories</th>
+      <td>80914</td>
+    </tr>
+    <tr>
+      <th>Electronics</th>
+      <td>86690</td>
+    </tr>
+    <tr>
+      <th>Office</th>
+      <td>15504</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">West</th>
+      <th>Accessories</th>
+      <td>64811</td>
+    </tr>
+    <tr>
+      <th>Electronics</th>
+      <td>84128</td>
+    </tr>
+    <tr>
+      <th>Office</th>
+      <td>21288</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 7. Pivot Table Creation<br>* Create a pivot table showing:<br>1. Rows → Region<br>2. Columns → Product<br>3. Values → Total Sales<br><br>Which region sells the most laptops?</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 7. The objective of this task is to create a pivot table that summarises the total sales of each product across different regions. A pivot table organises the data into a structured format, making it easier to compare product sales between regions and identify the region with the highest laptop sales.<br><br>Explanation:<br>1. pd.pivot_table() creates a pivot table from the dataset.<br>2. values="Sales" specifies that the Sales column will be summarised.<br>3. index="Region" sets Region as the row labels.<br>4. columns="Product" sets Product as the column labels.<br>5. aggfunc="sum" calculates the total sales for each Region–Product combination.<br>6. pivot_table["Laptop"].idxmax() identifies the region with the highest laptop sales.<br>7. pivot_table["Laptop"].max() returns the highest total laptop sales value.<br><br>Result:<br>* The East region recorded the highest Laptop sales with a total sales value of ₹55,568. This indicates that laptops perform best in the East region compared to all other regions.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Create a pivot table showing total sales of each product by region
+pivot_table = pd.pivot_table(
+    df,
+    values="Sales",
+    index="Region",
+    columns="Product",
+    aggfunc="sum"
+)
+
+print("Pivot Table:")
+display(pivot_table)
+
+# Find the region with the highest laptop sales
+highest_laptop_region = pivot_table["Laptop"].idxmax()
+highest_laptop_sales = pivot_table["Laptop"].max()
+
+print("\nRegion with the Highest Laptop Sales:", highest_laptop_region)
+print("Total Laptop Sales:", highest_laptop_sales)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Pivot Table:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-3b47eb0a-bf41-4d01-a0e7-de44563bd4b5" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product</th>
+      <th>Headphones</th>
+      <th>Keyboard</th>
+      <th>Laptop</th>
+      <th>Monitor</th>
+      <th>Mouse</th>
+      <th>Phone</th>
+      <th>Printer</th>
+      <th>Tablet</th>
+    </tr>
+    <tr>
+      <th>Region</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>East</th>
+      <td>23899</td>
+      <td>10845</td>
+      <td>55568</td>
+      <td>31299</td>
+      <td>22902</td>
+      <td>39667</td>
+      <td>14122</td>
+      <td>34373</td>
+    </tr>
+    <tr>
+      <th>North</th>
+      <td>15450</td>
+      <td>20538</td>
+      <td>4540</td>
+      <td>14922</td>
+      <td>26064</td>
+      <td>30535</td>
+      <td>26135</td>
+      <td>20026</td>
+    </tr>
+    <tr>
+      <th>South</th>
+      <td>24111</td>
+      <td>23480</td>
+      <td>23029</td>
+      <td>19167</td>
+      <td>33323</td>
+      <td>18218</td>
+      <td>15504</td>
+      <td>26276</td>
+    </tr>
+    <tr>
+      <th>West</th>
+      <td>17159</td>
+      <td>38499</td>
+      <td>10826</td>
+      <td>18178</td>
+      <td>9153</td>
+      <td>27850</td>
+      <td>21288</td>
+      <td>27274</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-3b47eb0a-bf41-4d01-a0e7-de44563bd4b5')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-3b47eb0a-bf41-4d01-a0e7-de44563bd4b5 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-3b47eb0a-bf41-4d01-a0e7-de44563bd4b5');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_cd9e1b81-12b2-4d9b-81b5-82f48b86404f">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('pivot_table')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_cd9e1b81-12b2-4d9b-81b5-82f48b86404f button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('pivot_table');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Region with the Highest Laptop Sales: East
+Total Laptop Sales: 55568
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 8. Profitability Analysis<br>* Calculate the average profit for each product category.<br>* Which category is most profitable?</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 8. The objective of this task is to analyse the profitability of different product categories by calculating the average profit for each category. This analysis helps compare the profit generated by each category and identify which category is the most profitable based on the average profit earned.<br><br>Explanation:<br>1. groupby("Category") groups the dataset based on the Category column.<br>2. ["Profit"].mean() calculates the average profit for each product category.<br>3. display(category_profit) displays the average profit of all categories.<br>4. idxmax() returns the category with the highest average profit.<br>5. max() returns the highest average profit value.<br>6. round(highest_average_profit, 2) rounds the average profit to two decimal places for better readability.<br><br>Result:  <br>* The Office category is the most profitable category with an average profit of 471.94. Among all the product categories, it has the highest average profit, indicating better profitability compared to Accessories and Electronics.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [13]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Calculate the average profit for each product category
+category_profit = df.groupby("Category")["Profit"].mean()
+
+print("Average Profit for Each Category:")
+display(category_profit)
+
+# Identify the most profitable category
+most_profitable_category = category_profit.idxmax()
+highest_average_profit = category_profit.max()
+
+print("\nMost Profitable Category:", most_profitable_category)
+print("Average Profit:", round(highest_average_profit, 2))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Average Profit for Each Category:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Profit</th>
+    </tr>
+    <tr>
+      <th>Category</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Accessories</th>
+      <td>410.603086</td>
+    </tr>
+    <tr>
+      <th>Electronics</th>
+      <td>396.462114</td>
+    </tr>
+    <tr>
+      <th>Office</th>
+      <td>471.938462</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> float64</label></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Most Profitable Category: Office
+Average Profit: 471.94
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 9. Discount Impact Study<br>* Analyze the relationship between discount and profit.<br>* Tasks:<br><br>1. Calculate the average profit for each discount level<br>2. Identify whether higher discounts lead to lower profit</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 9. The objective of this task is to study the relationship between discount levels and profit by calculating the average profit for each discount level. This analysis helps determine whether increasing discounts has a positive or negative impact on profitability and provides insights into the effectiveness of discount strategies.<br><br>Explanation:<br>1. groupby("Discount") groups the dataset according to each discount level.<br>2. ["Profit"].mean() calculates the average profit for each discount group.<br>3. round(2) rounds the average profit values to two decimal places.<br>3. display() (or print()) shows the final result in a tabular format.<br><br>Result:<br>* The results show that the average profit decreases as the discount increases. The highest average profit is 751.21 at 0% discount, while the lowest average profit is 90.03 at 20% discount.<br><br>* Therefore, higher discounts lead to lower profits, indicating a negative relationship between discount and profitability.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from google.colab import files
+uploaded = files.upload()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+     <input type="file" id="files-02d1415b-bcaf-4b90-a291-13af99880fd7" name="files[]" multiple disabled
+        style="border:none" />
+     <output id="result-02d1415b-bcaf-4b90-a291-13af99880fd7">
+      Upload widget is only available when the cell has been executed in the
+      current browser session. Please rerun this cell to enable.
+      </output>
+      <script>// Copyright 2017 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+/**
+ * @fileoverview Helpers for google.colab Python module.
+ */
+(function(scope) {
+function span(text, styleAttributes = {}) {
+  const element = document.createElement('span');
+  element.textContent = text;
+  for (const key of Object.keys(styleAttributes)) {
+    element.style[key] = styleAttributes[key];
+  }
+  return element;
+}
+
+// Max number of bytes which will be uploaded at a time.
+const MAX_PAYLOAD_SIZE = 100 * 1024;
+
+function _uploadFiles(inputId, outputId) {
+  const steps = uploadFilesStep(inputId, outputId);
+  const outputElement = document.getElementById(outputId);
+  // Cache steps on the outputElement to make it available for the next call
+  // to uploadFilesContinue from Python.
+  outputElement.steps = steps;
+
+  return _uploadFilesContinue(outputId);
+}
+
+// This is roughly an async generator (not supported in the browser yet),
+// where there are multiple asynchronous steps and the Python side is going
+// to poll for completion of each step.
+// This uses a Promise to block the python side on completion of each step,
+// then passes the result of the previous step as the input to the next step.
+function _uploadFilesContinue(outputId) {
+  const outputElement = document.getElementById(outputId);
+  const steps = outputElement.steps;
+
+  const next = steps.next(outputElement.lastPromiseValue);
+  return Promise.resolve(next.value.promise).then((value) => {
+    // Cache the last promise value to make it available to the next
+    // step of the generator.
+    outputElement.lastPromiseValue = value;
+    return next.value.response;
+  });
+}
+
+/**
+ * Generator function which is called between each async step of the upload
+ * process.
+ * @param {string} inputId Element ID of the input file picker element.
+ * @param {string} outputId Element ID of the output display.
+ * @return {!Iterable<!Object>} Iterable of next steps.
+ */
+function* uploadFilesStep(inputId, outputId) {
+  const inputElement = document.getElementById(inputId);
+  inputElement.disabled = false;
+
+  const outputElement = document.getElementById(outputId);
+  outputElement.innerHTML = '';
+
+  const pickedPromise = new Promise((resolve) => {
+    inputElement.addEventListener('change', (e) => {
+      resolve(e.target.files);
+    });
+  });
+
+  const cancel = document.createElement('button');
+  inputElement.parentElement.appendChild(cancel);
+  cancel.textContent = 'Cancel upload';
+  const cancelPromise = new Promise((resolve) => {
+    cancel.onclick = () => {
+      resolve(null);
+    };
+  });
+
+  // Wait for the user to pick the files.
+  const files = yield {
+    promise: Promise.race([pickedPromise, cancelPromise]),
+    response: {
+      action: 'starting',
+    }
+  };
+
+  cancel.remove();
+
+  // Disable the input element since further picks are not allowed.
+  inputElement.disabled = true;
+
+  if (!files) {
+    return {
+      response: {
+        action: 'complete',
+      }
+    };
+  }
+
+  for (const file of files) {
+    const li = document.createElement('li');
+    li.append(span(file.name, {fontWeight: 'bold'}));
+    li.append(span(
+        `(${file.type || 'n/a'}) - ${file.size} bytes, ` +
+        `last modified: ${
+            file.lastModifiedDate ? file.lastModifiedDate.toLocaleDateString() :
+                                    'n/a'} - `));
+    const percent = span('0% done');
+    li.appendChild(percent);
+
+    outputElement.appendChild(li);
+
+    const fileDataPromise = new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        resolve(e.target.result);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+    // Wait for the data to be ready.
+    let fileData = yield {
+      promise: fileDataPromise,
+      response: {
+        action: 'continue',
+      }
+    };
+
+    // Use a chunked sending to avoid message size limits. See b/62115660.
+    let position = 0;
+    do {
+      const length = Math.min(fileData.byteLength - position, MAX_PAYLOAD_SIZE);
+      const chunk = new Uint8Array(fileData, position, length);
+      position += length;
+
+      const base64 = btoa(String.fromCharCode.apply(null, chunk));
+      yield {
+        response: {
+          action: 'append',
+          file: file.name,
+          data: base64,
+        },
+      };
+
+      let percentDone = fileData.byteLength === 0 ?
+          100 :
+          Math.round((position / fileData.byteLength) * 100);
+      percent.textContent = `${percentDone}% done`;
+
+    } while (position < fileData.byteLength);
+  }
+
+  // All done.
+  yield {
+    response: {
+      action: 'complete',
+    }
+  };
+}
+
+scope.google = scope.google || {};
+scope.google.colab = scope.google.colab || {};
+scope.google.colab._files = {
+  _uploadFiles,
+  _uploadFilesContinue,
+};
+})(self);
+</script> </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Saving Advanced_pandas_sales_dataset.csv to Advanced_pandas_sales_dataset.csv
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Average profit for each discount level
+discount_profit = (
+    df.groupby("Discount", as_index=False)["Profit"]
+      .mean()
+)
+
+print("Average Profit for Each Discount Level:")
+print(discount_profit)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Average Profit for Each Discount Level:
+   Discount      Profit
+0      0.00  751.210588
+1      0.05  531.368039
+2      0.10  346.460513
+3      0.15  237.191400
+4      0.20   90.026923
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Question 10. End-to-End Data Wrangling Task<br>* Perform the following workflow:<br>1. Filter the dataset where Sales > 3000<br>2. Group data by Region and Product<br>3. Calculate total sales<br>4. Reshape the result into a pivot table<br>5. Explain the business insights obtained from this analysis.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Answer 10. The objective of this task is to perform an end-to-end data wrangling process using Pandas. This involves filtering the dataset, grouping the data, calculating total sales, reshaping the data into a pivot table, and analysing the results to understand sales performance across different regions and products.<br><br><br>Explanation:<br>1. df[df["Sales"] > 3000] filters the dataset and selects only those records where the sales value is greater than 3000.<br>2. groupby(["Region", "Product"])["Sales"].sum() groups the filtered data by Region and Product and calculates the total sales for each combination.<br>3. unstack() converts the grouped data into a pivot table, where:<br>Rows represent Region.<br>4. Columns represent Product.<br>5. Values represent Total Sales.<br>6. display(pivot_table) displays the pivot table in a structured format for easy comparison.<br><br>Result:<br>1. The pivot table provides a clear comparison of product-wise sales across different regions.<br>2. It helps identify which products perform best in each region.<br>3. The analysis can be used to recognise high-performing regions and products, supporting better inventory planning and sales strategies.<br>4. Converting grouped data into a pivot table makes the data easier to analyse and compare, which is useful for business decision-making.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [16]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Step 1: Filter records where Sales &gt; 3000
+filtered_data = df[df["Sales"] &gt; 3000]
+
+# Step 2: Group data by Region and Product
+grouped_sales = filtered_data.groupby(["Region", "Product"])["Sales"].sum()
+
+print("Total Sales by Region and Product:")
+print(grouped_sales)
+
+# Step 3: Reshape the grouped data into a pivot table
+pivot_table = grouped_sales.unstack()
+
+print("\nPivot Table:")
+display(pivot_table)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Total Sales by Region and Product:
+Region  Product   
+East    Headphones    14469
+        Keyboard       9642
+        Laptop        44096
+        Monitor       16420
+        Mouse         19000
+        Phone         29500
+        Printer        3696
+        Tablet        29229
+North   Headphones     5326
+        Keyboard      15653
+        Laptop         4540
+        Monitor        5087
+        Mouse         22209
+        Phone         24670
+        Printer       17185
+        Tablet         3392
+South   Headphones    10026
+        Keyboard      19249
+        Laptop        17950
+        Monitor       14921
+        Mouse         26928
+        Phone         18218
+        Printer       14143
+        Tablet        19613
+West    Headphones    13898
+        Keyboard      33380
+        Laptop         5922
+        Monitor       14354
+        Mouse          3511
+        Phone         15653
+        Printer       12648
+        Tablet        17185
+Name: Sales, dtype: int64
+
+Pivot Table:
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-698a0d2a-f81e-4acd-a9f6-f9ef1557b9aa" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product</th>
+      <th>Headphones</th>
+      <th>Keyboard</th>
+      <th>Laptop</th>
+      <th>Monitor</th>
+      <th>Mouse</th>
+      <th>Phone</th>
+      <th>Printer</th>
+      <th>Tablet</th>
+    </tr>
+    <tr>
+      <th>Region</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>East</th>
+      <td>14469</td>
+      <td>9642</td>
+      <td>44096</td>
+      <td>16420</td>
+      <td>19000</td>
+      <td>29500</td>
+      <td>3696</td>
+      <td>29229</td>
+    </tr>
+    <tr>
+      <th>North</th>
+      <td>5326</td>
+      <td>15653</td>
+      <td>4540</td>
+      <td>5087</td>
+      <td>22209</td>
+      <td>24670</td>
+      <td>17185</td>
+      <td>3392</td>
+    </tr>
+    <tr>
+      <th>South</th>
+      <td>10026</td>
+      <td>19249</td>
+      <td>17950</td>
+      <td>14921</td>
+      <td>26928</td>
+      <td>18218</td>
+      <td>14143</td>
+      <td>19613</td>
+    </tr>
+    <tr>
+      <th>West</th>
+      <td>13898</td>
+      <td>33380</td>
+      <td>5922</td>
+      <td>14354</td>
+      <td>3511</td>
+      <td>15653</td>
+      <td>12648</td>
+      <td>17185</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-698a0d2a-f81e-4acd-a9f6-f9ef1557b9aa')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-698a0d2a-f81e-4acd-a9f6-f9ef1557b9aa button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-698a0d2a-f81e-4acd-a9f6-f9ef1557b9aa');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_977c851c-f98e-4a19-a374-b117009a70ad">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('pivot_table')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_977c851c-f98e-4a19-a374-b117009a70ad button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('pivot_table');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
